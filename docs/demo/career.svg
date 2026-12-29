@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="338" viewBox="0 0 840 338" font-family="Avenir Next, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title description">
+  <title id="title">Career journey</title>
+  <desc id="description">Software Developer Intern, Universitas Airlangga · Co-Founder, Evop Tech · Freelance Software Developer</desc>
+  <style>
+    .display { font-size: 88px; font-weight: 800; letter-spacing: -2.7px; }
+    .heading { font-size: 48px; font-weight: 700; letter-spacing: -1.3px; }
+    .subhead { font-size: 32px; font-weight: 700; letter-spacing: -.3px; }
+    .body { font-size: 24px; font-weight: 500; }
+    .label { font-size: 18px; font-weight: 600; letter-spacing: .65px; }
+    .axis { font-size: 18px; }
+    .metric { font-size: 41px; font-weight: 700; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
+    .small { font-size: 19px; font-weight: 500; }
+    @media (prefers-reduced-motion: no-preference) {
+      .signal { animation: signal 2s ease-out 1; transform-origin: center; transform-box: fill-box; }
+    }
+    @keyframes signal { from { transform: scale(.72); opacity: .55; } to { transform: scale(1); opacity: 1; } }
+  </style>
+  <rect x="1" y="1" width="838" height="336" rx="22" fill="#151623" stroke="#36374C" stroke-width="2"/>
+  
+    <text x="38" y="58" class="heading" fill="#F6F4EF">Career journey</text>
+    
+    <path d="M38 81H802" fill="none" stroke="#36374C"/><path d="M45 121V291" stroke="#3A3C53" stroke-width="2"/><circle cx="45" cy="121" r="6" fill="#CBFFAC"/><circle cx="45" cy="206" r="6" fill="#B6B2FF"/><circle cx="45" cy="291" r="6" fill="#B6B2FF"/><text x="73" y="130" class="subhead" fill="#F6F4EF">Software Developer Intern</text>
+<text x="73" y="159" class="body" fill="#CBFFAC">Universitas Airlangga</text>
+<text x="73" y="215" class="subhead" fill="#F6F4EF">Co-Founder</text>
+<text x="73" y="244" class="body" fill="#CBFFAC">Evop Tech</text>
+<text x="73" y="300" class="subhead" fill="#F6F4EF">Freelance Software Developer</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="509" viewBox="0 0 840 509" font-family="Avenir Next, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title description">
+  <title id="title">Languages</title>
+  <desc id="description">Sample data. TypeScript 34.0%, Go 26.0%, Python 15.0%, SQL 10.0%, JavaScript 8.0%, All other languages 7.0%. Share of language bytes in owned public repositories, excluding forks.</desc>
+  <style>
+    .display { font-size: 88px; font-weight: 800; letter-spacing: -2.7px; }
+    .heading { font-size: 48px; font-weight: 700; letter-spacing: -1.3px; }
+    .subhead { font-size: 32px; font-weight: 700; letter-spacing: -.3px; }
+    .body { font-size: 24px; font-weight: 500; }
+    .label { font-size: 18px; font-weight: 600; letter-spacing: .65px; }
+    .axis { font-size: 18px; }
+    .metric { font-size: 41px; font-weight: 700; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
+    .small { font-size: 19px; font-weight: 500; }
+    @media (prefers-reduced-motion: no-preference) {
+      .signal { animation: signal 2s ease-out 1; transform-origin: center; transform-box: fill-box; }
+    }
+    @keyframes signal { from { transform: scale(.72); opacity: .55; } to { transform: scale(1); opacity: 1; } }
+  </style>
+  <rect x="1" y="1" width="838" height="507" rx="22" fill="#151623" stroke="#36374C" stroke-width="2"/>
+  
+        
+    <text x="38" y="58" class="heading" fill="#F6F4EF">Languages</text>
+    <text x="802" y="52" class="label" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">SAMPLE DATA</text>
+    <path d="M38 81H802" fill="none" stroke="#36374C"/>
+        <text x="38" y="131" class="body" fill="#F6F4EF">TypeScript</text><text x="802" y="131" class="label" fill="#F6F4EF" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">34.0%</text><rect x="38" y="143" width="764" height="8" rx="4" fill="#303249"/><rect x="38" y="143" width="259.760" height="8" rx="4.000"
+        fill="#CBFFAC"/><text x="38" y="185" class="body" fill="#F6F4EF">Go</text><text x="802" y="185" class="label" fill="#F6F4EF" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">26.0%</text><rect x="38" y="197" width="764" height="8" rx="4" fill="#303249"/><rect x="38" y="197" width="198.640" height="8" rx="4.000"
+        fill="#8F91CF"/><text x="38" y="239" class="body" fill="#F6F4EF">Python</text><text x="802" y="239" class="label" fill="#F6F4EF" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">15.0%</text><rect x="38" y="251" width="764" height="8" rx="4" fill="#303249"/><rect x="38" y="251" width="114.600" height="8" rx="4.000"
+        fill="#8F91CF"/><text x="38" y="293" class="body" fill="#F6F4EF">SQL</text><text x="802" y="293" class="label" fill="#F6F4EF" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">10.0%</text><rect x="38" y="305" width="764" height="8" rx="4" fill="#303249"/><rect x="38" y="305" width="76.400" height="8" rx="4.000"
+        fill="#8F91CF"/><text x="38" y="347" class="body" fill="#F6F4EF">JavaScript</text><text x="802" y="347" class="label" fill="#F6F4EF" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">8.0%</text><rect x="38" y="359" width="764" height="8" rx="4" fill="#303249"/><rect x="38" y="359" width="61.120" height="8" rx="4.000"
+        fill="#8F91CF"/><text x="38" y="401" class="body" fill="#F6F4EF">All other languages</text><text x="802" y="401" class="label" fill="#F6F4EF" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">7.0%</text><rect x="38" y="413" width="764" height="8" rx="4" fill="#303249"/><rect x="38" y="413" width="53.480" height="8" rx="4.000"
+        fill="#8F91CF"/>
+        <path d="M38 439H802" fill="none" stroke="#36374C"/>
+        <text x="38" y="474" class="small" fill="#B7B8CB">Share of language bytes in owned public repositories, excluding forks.</text>
+</svg>

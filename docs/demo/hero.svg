@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" font-family="Avenir Next, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title description">
+  <title id="title">Aditya’s 2026 Wrapped</title>
+  <desc id="description">Aditya Pratama, @adityyapratama. I’m Aditya Pratama, focused on backend engineering and how software systems are designed to scale. Informatics Engineering · Universitas Airlangga. Backend Engineering, Software Engineering, System Design, Distributed Systems.</desc>
+  <style>
+    .display { font-size: 88px; font-weight: 800; letter-spacing: -2.7px; }
+    .heading { font-size: 48px; font-weight: 700; letter-spacing: -1.3px; }
+    .subhead { font-size: 32px; font-weight: 700; letter-spacing: -.3px; }
+    .body { font-size: 24px; font-weight: 500; }
+    .label { font-size: 18px; font-weight: 600; letter-spacing: .65px; }
+    .axis { font-size: 18px; }
+    .metric { font-size: 41px; font-weight: 700; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
+    .small { font-size: 19px; font-weight: 500; }
+    @media (prefers-reduced-motion: no-preference) {
+      .signal { animation: signal 2s ease-out 1; transform-origin: center; transform-box: fill-box; }
+    }
+    @keyframes signal { from { transform: scale(.72); opacity: .55; } to { transform: scale(1); opacity: 1; } }
+  </style>
+  <rect x="1" y="1" width="838" height="518" rx="22" fill="#151623" stroke="#36374C" stroke-width="2"/>
+  
+        <text x="38" y="50" class="label" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">GITHUB YEAR IN REVIEW</text>
+        <text x="802" y="50" class="label" fill="#CBFFAC" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">@adityyapratama</text>
+        <path d="M38 73H802" fill="none" stroke="#36374C"/>
+        <g aria-hidden="true">
+    <path d="M528 185 653 119 786 189 658 258zM528 221 653 155 786 225 658 294zM528 257 653 191 786 261 658 330z"
+      fill="none" stroke="#474966" stroke-width="1.5"/>
+    <path d="M528 185v72m130 1v72m128-141v72" fill="none" stroke="#474966" stroke-width="1.5"/>
+    <path d="M558 225 658 278 771 218v22l-113 60-100-53z" fill="#4C4D7F"/>
+    <path d="M558 225 671 165 771 218 658 278z" fill="#8C8DE0"/>
+    <path d="M633 185 733 238m-138-33 100 53m-108-18 113-60m-80 77 113-60"
+      fill="none" stroke="#D8D6FF" stroke-opacity=".54" stroke-width="1.2"/>
+    <path d="M545 163 640 213 736 162v16l-96 51-95-50z" fill="#5C825C"/>
+    <path d="M545 163 641 112 736 162 640 213z" fill="#CBFFAC"/>
+    <path d="M569 150 664 200m-71-63 95 50m-71-63 95 50m-143 1 96-50m-72 63 96-50m-72 63 96-50"
+      fill="none" stroke="#527754" stroke-opacity=".64" stroke-width="1.2"/>
+    <path d="M641 112V90M786 189h16M528 257h-17" fill="none" stroke="#8F91CF"/>
+    <circle cx="641" cy="87" r="4" fill="#CBFFAC" class="signal"/>
+    <circle cx="802" cy="189" r="3" fill="#B6B2FF"/>
+    <circle cx="511" cy="257" r="3" fill="#B6B2FF"/>
+  </g>
+        <text x="35" y="157" class="display" fill="#F6F4EF" style="font-size:56px">Aditya’s 2026</text>
+        <text x="35" y="242" class="display" fill="#CBFFAC">Wrapped</text>
+        <text x="38" y="298" class="body" fill="#F6F4EF">I’m Aditya Pratama, focused on backend</text>
+<text x="38" y="328" class="body" fill="#F6F4EF">engineering and how software systems</text>
+<text x="38" y="358" class="body" fill="#F6F4EF">are designed to scale.</text>
+        <path d="M38 400H802" fill="none" stroke="#36374C"/>
+        <text x="38" y="432" class="small" fill="#F6F4EF">Informatics Engineering · Universitas Airlangga</text>
+        <text x="38" y="462" class="small" fill="#B7B8CB">Backend Engineering · Software Engineering</text>
+<text x="38" y="489" class="small" fill="#B7B8CB">System Design · Distributed Systems</text>
+</svg>

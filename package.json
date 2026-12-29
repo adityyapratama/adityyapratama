@@ -1,0 +1,11 @@
+{
+  "name": "aditya-github-wrapped",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "generate": "node src/generate.js",
+    "demo": "node src/generate.js --demo",
+    "test": "node --test"
+  }
+}

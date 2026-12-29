@@ -1,0 +1,63 @@
+name: Refresh GitHub Wrapped
+
+on:
+  schedule:
+    - cron: '23 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-wrapped
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: >-
+      github.ref_type == 'branch' &&
+      github.ref_name == github.event.repository.default_branch &&
+      github.event.repository.name == github.repository_owner &&
+      github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Run tests
+        run: npm test
+
+      - name: Fetch public data and regenerate cards
+        env:
+          WRAPPED_GITHUB_TOKEN: ${{ secrets.WRAPPED_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module -e '
+            import { loadConfig } from "./src/config.js";
+            const { githubUsername } = await loadConfig("config/profile.json");
+            if (githubUsername.toLowerCase() !== process.env.GITHUB_REPOSITORY_OWNER.toLowerCase()) {
+              throw new Error("The configured GitHub username must match the profile repository owner.");
+            }
+          '
+          npm run generate
+
+      - name: Commit changed cards and README embeds
+        run: |
+          git add -A -- assets/wrapped README.md
+          if git diff --cached --quiet; then
+            echo 'Cards are up to date.'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh GitHub Wrapped'
+          git push origin "HEAD:${GITHUB_REF}"

@@ -1,0 +1,42 @@
+{
+  "githubUsername": "adityyapratama",
+  "displayName": "Aditya Pratama",
+  "wrappedName": "Aditya",
+  "year": 2026,
+  "intro": "I’m Aditya Pratama, focused on backend engineering and how software systems are designed to scale.",
+  "education": "Informatics Engineering · Universitas Airlangga",
+  "interests": [
+    "Backend Engineering",
+    "Software Engineering",
+    "System Design",
+    "Distributed Systems"
+  ],
+  "projects": [
+    {
+      "name": "SMaRT UNAIR",
+      "description": "A Universitas Airlangga software project.",
+      "technologies": [],
+      "achievements": []
+    },
+    {
+      "name": "JagadTix",
+      "description": "A ticketing software project.",
+      "technologies": [],
+      "achievements": []
+    },
+    {
+      "name": "SPMI Poltekkes Malang",
+      "description": "An internal quality assurance software project for Poltekkes Malang.",
+      "technologies": [],
+      "achievements": []
+    }
+  ],
+  "career": {
+    "enabled": true,
+    "entries": [
+      { "role": "Software Developer Intern", "organization": "Universitas Airlangga" },
+      { "role": "Co-Founder", "organization": "Evop Tech" },
+      { "role": "Freelance Software Developer" }
+    ]
+  }
+}

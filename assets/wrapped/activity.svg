@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="610" viewBox="0 0 840 610" font-family="Avenir Next, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title description">
+  <title id="title">GitHub activity</title>
+  <desc id="description">2026. Awaiting the first authenticated statistics refresh.</desc>
+  <style>
+    .display { font-size: 88px; font-weight: 800; letter-spacing: -2.7px; }
+    .heading { font-size: 48px; font-weight: 700; letter-spacing: -1.3px; }
+    .subhead { font-size: 32px; font-weight: 700; letter-spacing: -.3px; }
+    .body { font-size: 24px; font-weight: 500; }
+    .label { font-size: 18px; font-weight: 600; letter-spacing: .65px; }
+    .axis { font-size: 18px; }
+    .metric { font-size: 41px; font-weight: 700; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
+    .small { font-size: 19px; font-weight: 500; }
+    @media (prefers-reduced-motion: no-preference) {
+      .signal { animation: signal 2s ease-out 1; transform-origin: center; transform-box: fill-box; }
+    }
+    @keyframes signal { from { transform: scale(.72); opacity: .55; } to { transform: scale(1); opacity: 1; } }
+  </style>
+  <rect x="1" y="1" width="838" height="608" rx="22" fill="#151623" stroke="#36374C" stroke-width="2"/>
+  
+        
+    <text x="38" y="58" class="heading" fill="#F6F4EF">GitHub activity</text>
+    <text x="802" y="52" class="label" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">AWAITING DATA</text>
+    <path d="M38 81H802" fill="none" stroke="#36374C"/>
+        <text x="35" y="165" class="display" fill="#CBFFAC" style="font-size:74px">—</text>
+        <text x="802" y="133" class="label" fill="#F6F4EF" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">TOTAL CONTRIBUTIONS</text>
+        <text x="802" y="162" class="small" fill="#B7B8CB" text-anchor="end">2026</text>
+        <path d="M38 190H802" fill="none" stroke="#36374C"/>
+        <text x="38" y="242" class="metric" fill="#F6F4EF">—</text><text x="38" y="268" class="small" fill="#B7B8CB">Commits</text><text x="298" y="242" class="metric" fill="#F6F4EF">—</text><text x="298" y="268" class="small" fill="#B7B8CB">Pull requests</text><text x="558" y="242" class="metric" fill="#F6F4EF">—</text><text x="558" y="268" class="small" fill="#B7B8CB">Code reviews</text><text x="38" y="326" class="metric" fill="#F6F4EF">—</text><text x="38" y="352" class="small" fill="#B7B8CB">Active days</text><text x="298" y="326" class="metric" fill="#F6F4EF">—</text><text x="298" y="352" class="small" fill="#B7B8CB">Longest streak</text><text x="558" y="326" class="metric" fill="#F6F4EF">—</text><text x="558" y="352" class="small" fill="#B7B8CB">Busiest month</text>
+        <path d="M38 376H802" fill="none" stroke="#36374C"/>
+        <text x="38" y="410" class="label" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">MONTHLY CONTRIBUTIONS</text>
+        <g aria-hidden="true"><path d="M118 551H802" stroke="#3A3C53"/><path d="M118 522H802" stroke="#3A3C53"/><path d="M118 493H802" stroke="#3A3C53"/><path d="M118 464H802" stroke="#3A3C53"/><path d="M118 435H802" stroke="#3A3C53"/><path d="M142 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="147" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Jan</text><path d="M199 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="204" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Feb</text><path d="M256 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="261" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Mar</text><path d="M313 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="318" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Apr</text><path d="M370 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="375" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">May</text><path d="M427 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="432" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Jun</text><path d="M484 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="489" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Jul</text><path d="M541 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="546" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Aug</text><path d="M598 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="603" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Sep</text><path d="M655 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="660" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Oct</text><path d="M712 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="717" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Nov</text><path d="M769 545h10" stroke="#B7B8CB" stroke-width="2"/><text x="774" y="580" class="axis" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle">Dec</text></g>
+</svg>
