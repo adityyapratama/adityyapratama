@@ -3,7 +3,8 @@
   "displayName": "Aditya Pratama",
   "wrappedName": "Aditya",
   "year": 2026,
-  "intro": "I’m Aditya Pratama, focused on backend engineering and how software systems are designed to scale.",
+  "intro": "I build web apps, from interface design to backend services.",
+  "portfolio": "https://www.helloadit.dev/",
   "education": "Informatics Engineering · Universitas Airlangga",
   "interests": [
     "Backend Engineering",
@@ -14,19 +15,19 @@
   "projects": [
     {
       "name": "SMaRT UNAIR",
-      "description": "A Universitas Airlangga software project.",
+      "description": "Courses and learning outcomes by degree program.",
       "technologies": [],
       "achievements": []
     },
     {
       "name": "JagadTix",
-      "description": "A ticketing software project.",
+      "description": "Event discovery, checkout and digital tickets.",
       "technologies": [],
       "achievements": []
     },
     {
       "name": "SPMI Poltekkes Malang",
-      "description": "An internal quality assurance software project for Poltekkes Malang.",
+      "description": "Quality assurance and internal audits for academic programs.",
       "technologies": [],
       "achievements": []
     }
@@ -34,8 +35,8 @@
   "career": {
     "enabled": true,
     "entries": [
-      { "role": "Software Developer Intern", "organization": "Universitas Airlangga" },
-      { "role": "Co-Founder", "organization": "Evop Tech" },
+      { "role": "Software Developer Intern", "organization": "Universitas Airlangga", "period": "Feb 2026 – Present", "description": "Built the curriculum portal’s design system." },
+      { "role": "Co-Founder", "organization": "Evop Tech", "period": "Nov 2024 – Present", "description": "Leading frontend and product design." },
       { "role": "Freelance Software Developer" }
     ]
   }

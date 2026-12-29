@@ -1,15 +1,21 @@
 <!-- WRAPPED:START -->
 
-<p><img src="assets/wrapped/hero.svg" width="840" alt="Aditya’s 2026 Wrapped. Aditya Pratama, @adityyapratama. I’m Aditya Pratama, focused on backend engineering and how software systems are designed to scale. Informatics Engineering · Universitas Airlangga. Interests: Backend Engineering, Software Engineering, System Design, Distributed Systems."></p>
+<p><img src="assets/wrapped/hero.svg" width="100%" alt="Aditya’s 2026 Wrapped. Aditya Pratama, @adityyapratama. I build web apps, from interface design to backend services. Informatics Engineering · Universitas Airlangga."></p>
 
-<p><img src="assets/wrapped/activity.svg" width="840" alt="GitHub activity. 2026. Awaiting the first authenticated statistics refresh."></p>
+<p><img src="assets/wrapped/activity.svg" width="100%" alt="GitHub activity. Public activity will appear after the first GitHub Actions refresh."></p>
 
-<p><img src="assets/wrapped/languages.svg" width="840" alt="Languages. Awaiting the first authenticated language refresh."></p>
+<p><a href="https://www.helloadit.dev/"><img src="assets/wrapped/projects.svg" width="100%" alt="Selected projects. SMaRT UNAIR · Courses and learning outcomes by degree program. JagadTix · Event discovery, checkout and digital tickets. SPMI Poltekkes Malang · Quality assurance and internal audits for academic programs."></a></p>
 
-<p><img src="assets/wrapped/projects.svg" width="840" alt="Project highlights. SMaRT UNAIR. A Universitas Airlangga software project. · JagadTix. A ticketing software project. · SPMI Poltekkes Malang. An internal quality assurance software project for Poltekkes Malang."></p>
+<p><img src="assets/wrapped/career.svg" width="100%" alt="Experience. Software Developer Intern, Universitas Airlangga, Feb 2026 – Present, Built the curriculum portal’s design system. Co-Founder, Evop Tech, Nov 2024 – Present, Leading frontend and product design. Freelance Software Developer"></p>
 
-<p><img src="assets/wrapped/career.svg" width="840" alt="Career journey. Software Developer Intern, Universitas Airlangga · Co-Founder, Evop Tech · Freelance Software Developer"></p>
+<details>
+
+<summary>Engineering interests</summary>
+
+<p>Backend Engineering · Software Engineering · System Design · Distributed Systems</p>
+
+</details>
 
 <!-- WRAPPED:END -->
 
-[How these cards are made](docs/setup.md)
+<sub>[Updated daily with GitHub Actions](docs/setup.md)</sub>

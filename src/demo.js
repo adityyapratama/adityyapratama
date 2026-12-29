@@ -1,4 +1,4 @@
-import { summarizeActivity, summarizeLanguages, yearRange } from './stats.js';
+import { summarizeActivity, yearRange } from './stats.js';
 
 export function demoData(year) {
   const range = yearRange(year, new Date(Date.UTC(year, 11, 31, 23, 59, 59, 999)));
@@ -23,8 +23,5 @@ export function demoData(year) {
     totalPullRequestContributions: 97,
     totalPullRequestReviewContributions: 143
   }, range);
-  const languages = summarizeLanguages([
-    ['TypeScript', 34], ['Go', 26], ['Python', 15], ['SQL', 10], ['JavaScript', 8], ['Shell', 5], ['HTML', 2]
-  ].map(([name, size]) => ({ node: { name }, size })));
-  return { activity, languages, source: 'demo' };
+  return { activity, source: 'demo' };
 }

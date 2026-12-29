@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { loadConfig } from './config.js';
 import { demoData } from './demo.js';
 import { fetchWrappedData, githubClient } from './github.js';
-import { activityCard, languageCard } from './svg/activity.js';
+import { activityCard } from './svg/activity.js';
 import { escapeXml } from './svg/base.js';
 import { careerCard, heroCard, projectCard } from './svg/profile.js';
 
@@ -25,17 +25,28 @@ function renderCards(profile, data) {
   const cards = new Map([
     ['hero.svg', heroCard(profile)],
     ['activity.svg', activityCard(data.activity, profile.year, data.source)],
-    ['languages.svg', languageCard(data.languages, data.source)],
-    ['projects.svg', projectCard(profile.projects)]
+    ['projects.svg', projectCard(profile.projects, profile.portfolio)]
   ]);
   if (profile.career?.enabled) cards.set('career.svg', careerCard(profile.career.entries));
   return cards;
 }
 
-function imageBlock(cards, directory) {
-  return [...cards].map(([file, { alt }]) =>
-    `<p><img src="${directory}${file}" width="840" alt="${escapeXml(alt)}"></p>`
-  ).join('\n\n');
+function profileBlock(cards, directory, { interests, portfolio }) {
+  const images = [...cards].map(([file, { alt }]) => {
+    const image = `<img src="${directory}${file}" width="100%" alt="${escapeXml(alt)}">`;
+    if (file === 'projects.svg' && portfolio) {
+      return `<p><a href="${escapeXml(portfolio)}">${image}</a></p>`;
+    }
+    return `<p>${image}</p>`;
+  }).join('\n\n');
+  if (!interests.length) return images;
+  return [
+    images,
+    '<details>',
+    '<summary>Engineering interests</summary>',
+    '<p>' + interests.map(escapeXml).join(' · ') + '</p>',
+    '</details>'
+  ].join('\n\n');
 }
 
 export function updateReadme(previous, images) {
@@ -97,7 +108,7 @@ export async function generate({ root = ROOT, mode = 'live', request, now, token
       data = demoData(profile.year);
       break;
     case 'placeholder':
-      data = { activity: null, languages: null, source: 'placeholder' };
+      data = { activity: null, source: 'placeholder' };
       break;
     default:
       data = await fetchWrappedData(profile, request ?? githubClient(token), now);
@@ -109,13 +120,13 @@ export async function generate({ root = ROOT, mode = 'live', request, now, token
     outputs.set(`${directory}README.md`, [
       '# GitHub Wrapped demo',
       '',
-      'The activity and language figures are synthetic sample data. The other cards use the public profile configuration.',
+      'The GitHub activity card uses sample data. The other cards use the public profile configuration.',
       '',
-      imageBlock(cards, './'),
+      profileBlock(cards, './', profile),
       ''
     ].join('\n'));
   } else {
-    outputs.set('README.md', updateReadme(readme, imageBlock(cards, directory)));
+    outputs.set('README.md', updateReadme(readme, profileBlock(cards, directory, profile)));
   }
   const obsolete = cards.has('career.svg') ? null : `${directory}career.svg`;
   return writeOutputs(root, outputs, obsolete, mode === 'placeholder');

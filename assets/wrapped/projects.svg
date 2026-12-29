@@ -1,46 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="453" viewBox="0 0 840 453" font-family="Avenir Next, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title description">
-  <title id="title">Project highlights</title>
-  <desc id="description">SMaRT UNAIR. A Universitas Airlangga software project. · JagadTix. A ticketing software project. · SPMI Poltekkes Malang. An internal quality assurance software project for Poltekkes Malang.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="389" viewBox="0 0 840 389" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+  <title id="title">Selected projects</title>
+  <desc id="description">SMaRT UNAIR · Courses and learning outcomes by degree program. JagadTix · Event discovery, checkout and digital tickets. SPMI Poltekkes Malang · Quality assurance and internal audits for academic programs.</desc>
   <style>
-    .display { font-size: 88px; font-weight: 800; letter-spacing: -2.7px; }
-    .heading { font-size: 48px; font-weight: 700; letter-spacing: -1.3px; }
-    .subhead { font-size: 32px; font-weight: 700; letter-spacing: -.3px; }
-    .body { font-size: 24px; font-weight: 500; }
-    .label { font-size: 18px; font-weight: 600; letter-spacing: .65px; }
-    .axis { font-size: 18px; }
-    .metric { font-size: 41px; font-weight: 700; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
-    .small { font-size: 19px; font-weight: 500; }
+    .cover, .heading, .name, .fact, .total, .metric { font-weight: 700; letter-spacing: -.035em; }
+    .italic { font-family: Georgia, "Times New Roman", serif; font-style: italic; letter-spacing: -.05em; }
+    .axis, .metric, .total, .fact { font-variant-numeric: tabular-nums; }
     @media (prefers-reduced-motion: no-preference) {
-      .signal { animation: signal 2s ease-out 1; transform-origin: center; transform-box: fill-box; }
+      .print { animation: develop .75s ease-out; }
     }
-    @keyframes signal { from { transform: scale(.72); opacity: .55; } to { transform: scale(1); opacity: 1; } }
+    @keyframes develop { from { opacity: .45; } to { opacity: 1; } }
   </style>
-  <rect x="1" y="1" width="838" height="451" rx="22" fill="#151623" stroke="#36374C" stroke-width="2"/>
-  
-    <text x="38" y="58" class="heading" fill="#F6F4EF">Project highlights</text>
-    
-    <path d="M38 81H802" fill="none" stroke="#36374C"/><g transform="translate(38 105)" aria-hidden="true">
-    <rect width="52" height="52" rx="9" fill="#25273F" stroke="#36374C"/>
-    <path d="M10 17 26 8l16 9-16 9-16-9Zm0 9 16 9 16-9M10 35l16 9 16-9" fill="none" stroke="#B6B2FF"
-      stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-  </g>
-<text x="113" y="134" class="subhead" fill="#F6F4EF">SMaRT UNAIR</text>
-<text x="113" y="164" class="body" fill="#B7B8CB">A Universitas Airlangga software project.</text>
-<path d="M38 192H802" fill="none" stroke="#36374C"/>
-<g transform="translate(38 214)" aria-hidden="true">
-    <rect width="52" height="52" rx="9" fill="#25273F" stroke="#36374C"/>
-    <path d="M10 13h32v8a5 5 0 0 0 0 10v8H10v-8a5 5 0 0 0 0-10zm18 7v4m0 4v4" fill="none" stroke="#CBFFAC"
-      stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-  </g>
-<text x="113" y="243" class="subhead" fill="#F6F4EF">JagadTix</text>
-<text x="113" y="273" class="body" fill="#B7B8CB">A ticketing software project.</text>
-<path d="M38 301H802" fill="none" stroke="#36374C"/>
-<g transform="translate(38 323)" aria-hidden="true">
-    <rect width="52" height="52" rx="9" fill="#25273F" stroke="#36374C"/>
-    <path d="M14 9h18l8 8v26H14zm18 0v8h8M20 29l4 4 10-10" fill="none" stroke="#B6B2FF"
-      stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-  </g>
-<text x="113" y="352" class="subhead" fill="#F6F4EF">SPMI Poltekkes Malang</text>
-<text x="113" y="382" class="body" fill="#B7B8CB">An internal quality assurance software project for</text>
-<text x="113" y="411" class="body" fill="#B7B8CB">Poltekkes Malang.</text>
+  <rect width="840" height="389" rx="12" fill="#101113"/>
+  <text x="40" y="56" class="heading" font-size="34" fill="#F4F2ED" text-anchor="start">Selected projects</text>
+  <text x="800" y="53" class="label" font-size="20" fill="#FF875B" text-anchor="end">helloadit.dev ↗</text>
+  <path d="M40 81H800" stroke="#343538"/>
+  <text x="40" y="124" class="name" font-size="25" fill="#F4F2ED" text-anchor="start">SMaRT UNAIR</text>
+  <text x="385" y="124" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">Courses and learning outcomes by</text>
+  <text x="385" y="153" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">degree program.</text>
+  <path d="M40 182H800" stroke="#343538"/>
+  <text x="40" y="225" class="name" font-size="25" fill="#F4F2ED" text-anchor="start">JagadTix</text>
+  <text x="385" y="225" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">Event discovery, checkout and</text>
+  <text x="385" y="254" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">digital tickets.</text>
+  <path d="M40 283H800" stroke="#343538"/>
+  <text x="40" y="326" class="name" font-size="25" fill="#F4F2ED" text-anchor="start">SPMI Poltekkes Malang</text>
+  <text x="385" y="326" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">Quality assurance and internal</text>
+  <text x="385" y="355" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">audits for academic programs.</text>
 </svg>

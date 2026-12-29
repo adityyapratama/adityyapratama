@@ -11,24 +11,25 @@ npm test
 npm run demo
 ```
 
-Open the [demo gallery](demo/README.md) to see all five cards. The activity and language figures there are labeled synthetic samples. Demo generation writes to `docs/demo/`. The README uses `assets/wrapped/`, where the initial activity and language cards say that an authenticated refresh is pending.
+Open the [demo gallery](demo/README.md) to see all four cards. The activity figures are labeled as sample data. Demo generation writes to `docs/demo/`. The README uses `assets/wrapped/`, where the initial activity card says that an authenticated refresh is pending.
 
 For live data, provide a fine-grained GitHub personal access token with **Public repositories (read-only)** access and no additional permissions. Supply it as `WRAPPED_GITHUB_TOKEN` through your shell or secret manager, then run `npm run generate`. You can also put the variable in a local `.env` file and run `node --env-file=.env src/generate.js`. Git ignores that file. [GitHub GraphQL authentication](https://docs.github.com/en/graphql/guides/forming-calls-with-graphql) · [Create a fine-grained token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
 
 ## Edit the profile
 
-Edit [config/profile.json](../config/profile.json). Keep the `WRAPPED:START` and `WRAPPED:END` markers in the README. Generation replaces the image embeds between the markers and preserves content outside them.
+Edit [config/profile.json](../config/profile.json). Keep the `WRAPPED:START` and `WRAPPED:END` markers in the README. Generation replaces the images and interests between the markers and preserves content outside them.
 
 | Configuration | What it controls |
 | --- | --- |
 | `githubUsername` | The GitHub account queried for public data |
 | `displayName`, `wrappedName`, `intro` | The full name, short name for the Wrapped title, and introduction |
 | `year` | The calendar year shown on the hero and activity cards. It stays at 2026 until you edit it. |
-| `education`, `interests` | The education and professional interests shown on the hero |
+| `education`, `interests` | Education on the cover and a collapsible list of interests below the cards |
+| `portfolio` | Optional public HTTPS link for the selected projects card |
 | `projects` | Display names and optional descriptions, technology lists, and achievements. Use public-facing wording for each entry. |
 | `career.enabled`, `career.entries` | Whether to show the timeline, and the entry order. Each role can include an organization, period, and description. |
 
-Set `career.enabled` to `false`, or remove the `career` property, to omit the timeline on the next successful refresh. The starting entries use the supplied roles with dates omitted. The project card reads its text from the configuration and works with projects whose repositories are private.
+Set `career.enabled` to `false`, or remove the `career` property, to omit the timeline on the next successful refresh. The first two roles use dates from the portfolio. The freelance role has no date listed. The project card reads its text from the configuration and works with projects whose repositories are private.
 
 ## Enable GitHub Actions
 
@@ -37,21 +38,20 @@ Set `career.enabled` to `false`, or remove the `career` property, to omit the ti
 3. Open **Actions → Refresh GitHub Wrapped → Run workflow**, and select the default branch. The workflow uses the repository’s `GITHUB_TOKEN`, with `contents: write` for committing and pushing. If the GraphQL request is denied, create the public-only token described above and add it under **Settings → Secrets and variables → Actions** as `WRAPPED_GITHUB_TOKEN`. The personal token is used for data queries, and the repository token handles the push. [GitHub’s repository token](https://docs.github.com/en/actions/concepts/security/github_token) · [Repository secrets](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)
 4. Verify that the run succeeds and the profile shows real counts. The schedule runs once daily at 00:23 UTC (07:23 WIB). The job stages the generated assets and README only and skips the commit when the content is identical. The default branch must allow pushes by the workflow token. GitHub can disable scheduled runs after 60 days of inactivity in a public repository. [Scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
-If a refresh fails, open the run log for the error. A GraphQL error, invalid response, restricted contribution count, or failed language page stops generation before any profile output is changed. A later successful run replaces the previous snapshot. Never paste the token into the README, a workflow file, or a support message.
+If a refresh fails, open the run log for the error. A GraphQL error, invalid response, or restricted contribution count stops generation before any profile output is changed. A later successful run replaces the previous snapshot. Never paste the token into the README, a workflow file, or a support message.
 
 ## How figures are calculated
 
 - **Contributions** use the daily counts from GitHub’s contribution calendar. The generator verifies their sum against GitHub’s calendar total. GitHub’s contribution eligibility rules apply. **Commits**, **pull requests**, and **code reviews** use the separate commit, opened pull request, and pull request review totals from the same GraphQL collection. [GitHub’s contribution criteria](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference) · [GraphQL contribution fields](https://docs.github.com/en/graphql/reference/users#contributionscollection)
 - **Active days** count dates with at least one contribution. The **longest streak** is the longest run of consecutive active dates inside the selected year. The **busiest month** has the highest total contribution count. Ties go to the earliest month. The date range begins January 1 UTC and ends at the earlier of the refresh time or the end of December 31 UTC. Buckets use the calendar dates supplied by GitHub. Future months show a dash.
-- **Languages** use a current repository snapshot. For each GitHub-detected language, add its reported bytes across all owned public non-fork repositories and divide by the total detected bytes in those repositories. The card shows the top five and groups the remaining bytes. Displayed figures are rounded to one decimal and may sum to slightly more or less than 100%. GitHub includes markup and other file types it classifies as languages. This measures repository composition and can include code written by collaborators. [GraphQL language fields](https://docs.github.com/en/graphql/reference/repos#languageedge)
-- **Privacy**. The language query requests public repositories and does not select repository names, URLs, or source contents. Use the public profile’s workflow token or a public-only personal token. The generated cards contain aggregated activity, language shares, and the text you provide in the configuration.
+- **Privacy**. The query requests contribution totals and daily counts. The cards use those aggregates and your public profile configuration.
 
 ## Source layout
 
 | Path | Purpose |
 | --- | --- |
-| `src/github.js` | GraphQL requests, public data checks, pagination, and bounded retries |
-| `src/stats.js` | Annual activity calculations and language aggregation |
+| `src/github.js` | GraphQL requests, public data checks, and bounded retries |
+| `src/stats.js` | Annual activity calculations |
 | `src/svg/` | Shared SVG styles and individual card layouts |
 | `src/generate.js` | Generates profile or demo assets and updates the image embeds |
 | `test/` | Offline tests for statistics, API failures, privacy checks, and SVG output |

@@ -5,9 +5,6 @@ import { fetchWrappedData, githubClient } from '../src/github.js';
 const PROFILE = { githubUsername: 'sample-profile', year: 2026 };
 const NOW = new Date('2026-02-04T20:00:00Z');
 const mockResponse = (payload, status = 200, headers = {}) => new Response(JSON.stringify(payload), { status, headers });
-const noNext = { hasNextPage: false, endCursor: null };
-const next = (endCursor) => ({ hasNextPage: true, endCursor });
-
 const collection = {
   restrictedContributionsCount: 0,
   totalCommitContributions: 2,
@@ -18,12 +15,6 @@ const collection = {
     weeks: [{ contributionDays: [{ date: '2026-02-03', contributionCount: 5 }] }]
   }
 };
-
-const connection = (nodes, pageInfo = noNext) => ({ user: { repositories: { nodes, pageInfo } } });
-const language = (name, size) => ({ node: { name }, size });
-const repo = (id, edges, pageInfo = noNext) => ({
-  id, visibility: 'PUBLIC', isFork: false, languages: { edges, pageInfo }
-});
 
 test('sends a variable-based request and never follows a redirect with the token', async () => {
   const request = githubClient('test-token', {
@@ -77,40 +68,25 @@ test('rejects partial responses, expired credentials, scopes and exhausted rate 
   }
 });
 
-test('paginates both owned public repositories and their language lists', async () => {
+test('loads only the contribution calendar and activity totals in a single request', async () => {
   const calls = [];
   const request = async (query, variables) => {
     calls.push(variables);
-    if (query.includes('WrappedActivity')) return { user: { contributionsCollection: collection } };
-    if (query.includes('WrappedLanguages')) {
-      return { node: repo('a', [language('Go', 25)]) };
-    }
-    assert.match(query, /ownerAffiliations: \[OWNER\], privacy: PUBLIC, isFork: false/);
-    assert.doesNotMatch(query, /nameWithOwner|url|description/);
-    return variables.after
-      ? connection([repo('b', [language('Go', 10)])])
-      : connection([repo('a', [language('TypeScript', 65)], next('lang-2'))], next('repo-2'));
+    assert.match(query, /contributionsCollection/);
+    assert.doesNotMatch(query, /repositories|languages|nameWithOwner/i);
+    return { user: { contributionsCollection: collection } };
   };
   const data = await fetchWrappedData(PROFILE, request, NOW);
   assert.equal(data.source, 'live');
   assert.equal(data.activity.contributions, 5);
-  assert.deepEqual(data.languages, [
-    { name: 'TypeScript', percentage: 65 },
-    { name: 'Go', percentage: 35 }
-  ]);
   assert.deepEqual(calls, [
-    { login: 'sample-profile', from: '2026-01-01T00:00:00.000Z', to: NOW.toISOString() },
-    { login: 'sample-profile', after: null },
-    { id: 'a', after: 'lang-2' },
-    { login: 'sample-profile', after: 'repo-2' }
+    { login: 'sample-profile', from: '2026-01-01T00:00:00.000Z', to: NOW.toISOString() }
   ]);
 });
 
-test('fails closed for private repositories and repeated cursors', async () => {
-  const privatePage = connection([{ ...repo('a', []), visibility: 'PRIVATE' }]);
-  const fixed = (page) => (query) => query.includes('WrappedActivity')
-    ? { user: { contributionsCollection: collection } }
-    : page;
-  await assert.rejects(fetchWrappedData(PROFILE, fixed(privatePage), NOW), /outside the public/);
-  await assert.rejects(fetchWrappedData(PROFILE, fixed(connection([], next('repeated'))), NOW), /repeated page cursor/);
+test('refuses a missing user or restricted activity', async () => {
+  await assert.rejects(fetchWrappedData(PROFILE, async () => ({ user: null }), NOW), /public user/);
+  const restricted = { ...collection, restrictedContributionsCount: 1 };
+  const request = async () => ({ user: { contributionsCollection: restricted } });
+  await assert.rejects(fetchWrappedData(PROFILE, request, NOW), /restricted contributions/);
 });

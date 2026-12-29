@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { summarizeActivity, summarizeLanguages, yearRange } from '../src/stats.js';
+import { summarizeActivity, yearRange } from '../src/stats.js';
 
 const range = yearRange(2024, new Date('2024-03-03T12:00:00Z'));
 function collection(days, overrides = {}) {
@@ -58,18 +58,4 @@ test('uses calendar years and caps the current year at the given time', () => {
   const now = new Date('2026-12-29T03:00:00Z');
   assert.equal(yearRange(2025, now).to, '2025-12-31T23:59:59.999Z');
   assert.throws(() => yearRange(2027, now), /starts on January 1/);
-});
-
-test('ranks aggregated bytes with a single denominator and an explicit remainder', () => {
-  const edge = (name, size) => ({ node: { name }, size });
-  const result = summarizeLanguages([
-    edge('Go', 12), edge('TypeScript', 30), edge('Go', 28), edge('Rust', 15), edge('SQL', 10), edge('Shell', 5)
-  ], 2);
-  assert.deepEqual(result, [
-    { name: 'Go', percentage: 40 },
-    { name: 'TypeScript', percentage: 30 },
-    { name: 'All other languages', percentage: 30 }
-  ]);
-  assert.deepEqual(summarizeLanguages([edge('Shell', 0)]), []);
-  assert.throws(() => summarizeLanguages([edge('Go', -1)]), /incomplete/);
 });

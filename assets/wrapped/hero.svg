@@ -1,49 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" font-family="Avenir Next, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="382" viewBox="0 0 840 382" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
   <title id="title">Aditya’s 2026 Wrapped</title>
-  <desc id="description">Aditya Pratama, @adityyapratama. I’m Aditya Pratama, focused on backend engineering and how software systems are designed to scale. Informatics Engineering · Universitas Airlangga. Backend Engineering, Software Engineering, System Design, Distributed Systems.</desc>
+  <desc id="description">Aditya Pratama, @adityyapratama. I build web apps, from interface design to backend services. Informatics Engineering · Universitas Airlangga.</desc>
   <style>
-    .display { font-size: 88px; font-weight: 800; letter-spacing: -2.7px; }
-    .heading { font-size: 48px; font-weight: 700; letter-spacing: -1.3px; }
-    .subhead { font-size: 32px; font-weight: 700; letter-spacing: -.3px; }
-    .body { font-size: 24px; font-weight: 500; }
-    .label { font-size: 18px; font-weight: 600; letter-spacing: .65px; }
-    .axis { font-size: 18px; }
-    .metric { font-size: 41px; font-weight: 700; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
-    .small { font-size: 19px; font-weight: 500; }
+    .cover, .heading, .name, .fact, .total, .metric { font-weight: 700; letter-spacing: -.035em; }
+    .italic { font-family: Georgia, "Times New Roman", serif; font-style: italic; letter-spacing: -.05em; }
+    .axis, .metric, .total, .fact { font-variant-numeric: tabular-nums; }
     @media (prefers-reduced-motion: no-preference) {
-      .signal { animation: signal 2s ease-out 1; transform-origin: center; transform-box: fill-box; }
+      .print { animation: develop .75s ease-out; }
     }
-    @keyframes signal { from { transform: scale(.72); opacity: .55; } to { transform: scale(1); opacity: 1; } }
+    @keyframes develop { from { opacity: .45; } to { opacity: 1; } }
   </style>
-  <rect x="1" y="1" width="838" height="518" rx="22" fill="#151623" stroke="#36374C" stroke-width="2"/>
-  
-        <text x="38" y="50" class="label" fill="#B7B8CB" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">GITHUB YEAR IN REVIEW</text>
-        <text x="802" y="50" class="label" fill="#CBFFAC" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="end">@adityyapratama</text>
-        <path d="M38 73H802" fill="none" stroke="#36374C"/>
-        <g aria-hidden="true">
-    <path d="M528 185 653 119 786 189 658 258zM528 221 653 155 786 225 658 294zM528 257 653 191 786 261 658 330z"
-      fill="none" stroke="#474966" stroke-width="1.5"/>
-    <path d="M528 185v72m130 1v72m128-141v72" fill="none" stroke="#474966" stroke-width="1.5"/>
-    <path d="M558 225 658 278 771 218v22l-113 60-100-53z" fill="#4C4D7F"/>
-    <path d="M558 225 671 165 771 218 658 278z" fill="#8C8DE0"/>
-    <path d="M633 185 733 238m-138-33 100 53m-108-18 113-60m-80 77 113-60"
-      fill="none" stroke="#D8D6FF" stroke-opacity=".54" stroke-width="1.2"/>
-    <path d="M545 163 640 213 736 162v16l-96 51-95-50z" fill="#5C825C"/>
-    <path d="M545 163 641 112 736 162 640 213z" fill="#CBFFAC"/>
-    <path d="M569 150 664 200m-71-63 95 50m-71-63 95 50m-143 1 96-50m-72 63 96-50m-72 63 96-50"
-      fill="none" stroke="#527754" stroke-opacity=".64" stroke-width="1.2"/>
-    <path d="M641 112V90M786 189h16M528 257h-17" fill="none" stroke="#8F91CF"/>
-    <circle cx="641" cy="87" r="4" fill="#CBFFAC" class="signal"/>
-    <circle cx="802" cy="189" r="3" fill="#B6B2FF"/>
-    <circle cx="511" cy="257" r="3" fill="#B6B2FF"/>
+  <rect width="840" height="382" rx="12" fill="#101113"/>
+  <g class="print" fill="none" stroke="#FF875B" stroke-width="1.7" aria-hidden="true">
+    <ellipse transform="translate(749.0 157.0) rotate(40.0)" rx="54.0" ry="23"/>
+    <ellipse transform="translate(748.7 163.9) rotate(44.2)" rx="57.3" ry="23"/>
+    <ellipse transform="translate(747.8 170.7) rotate(47.3)" rx="60.5" ry="23"/>
+    <ellipse transform="translate(746.3 177.4) rotate(49.4)" rx="63.5" ry="23"/>
+    <ellipse transform="translate(744.2 184.0) rotate(50.5)" rx="66.3" ry="23"/>
+    <ellipse transform="translate(741.5 190.3) rotate(50.8)" rx="68.7" ry="23"/>
+    <ellipse transform="translate(738.3 196.5) rotate(50.3)" rx="70.7" ry="23"/>
+    <ellipse transform="translate(734.5 202.4) rotate(49.2)" rx="72.3" ry="23"/>
+    <ellipse transform="translate(730.2 208.0) rotate(47.7)" rx="73.4" ry="23"/>
+    <ellipse transform="translate(725.5 213.2) rotate(45.9)" rx="73.9" ry="23"/>
+    <ellipse transform="translate(720.3 218.1) rotate(44.1)" rx="73.9" ry="23"/>
+    <ellipse transform="translate(714.7 222.5) rotate(42.3)" rx="73.4" ry="23"/>
+    <ellipse transform="translate(708.7 226.5) rotate(40.8)" rx="72.3" ry="23"/>
+    <ellipse transform="translate(702.4 230.0) rotate(39.7)" rx="70.7" ry="23"/>
+    <ellipse transform="translate(695.8 233.0) rotate(39.2)" rx="68.7" ry="23"/>
+    <ellipse transform="translate(688.9 235.5) rotate(39.5)" rx="66.3" ry="23"/>
+    <ellipse transform="translate(681.8 237.5) rotate(40.6)" rx="63.5" ry="23"/>
+    <ellipse transform="translate(674.6 238.9) rotate(42.7)" rx="60.5" ry="23"/>
+    <ellipse transform="translate(667.3 239.7) rotate(45.8)" rx="57.3" ry="23"/>
+    <ellipse transform="translate(660.0 240.0) rotate(50.0)" rx="54.0" ry="23"/>
+    <ellipse transform="translate(652.7 239.7) rotate(55.3)" rx="50.7" ry="23"/>
+    <ellipse transform="translate(645.4 238.9) rotate(61.6)" rx="47.5" ry="23"/>
+    <ellipse transform="translate(638.2 237.5) rotate(69.0)" rx="44.5" ry="23"/>
+    <ellipse transform="translate(631.1 235.5) rotate(77.4)" rx="41.7" ry="23"/>
+    <ellipse transform="translate(624.2 233.0) rotate(86.6)" rx="39.3" ry="23"/>
+    <ellipse transform="translate(617.6 230.0) rotate(96.5)" rx="37.3" ry="23"/>
+    <ellipse transform="translate(611.3 226.5) rotate(107.1)" rx="35.7" ry="23"/>
+    <ellipse transform="translate(605.3 222.5) rotate(118.1)" rx="34.6" ry="23"/>
+    <ellipse transform="translate(599.7 218.1) rotate(129.3)" rx="34.1" ry="23"/>
+    <ellipse transform="translate(594.5 213.2) rotate(140.7)" rx="34.1" ry="23"/>
+    <ellipse transform="translate(589.8 208.0) rotate(151.9)" rx="34.6" ry="23"/>
+    <ellipse transform="translate(585.5 202.4) rotate(162.9)" rx="35.7" ry="23"/>
+    <ellipse transform="translate(581.7 196.5) rotate(173.5)" rx="37.3" ry="23"/>
+    <ellipse transform="translate(578.5 190.3) rotate(183.4)" rx="39.3" ry="23"/>
+    <ellipse transform="translate(575.8 184.0) rotate(192.6)" rx="41.7" ry="23"/>
+    <ellipse transform="translate(573.7 177.4) rotate(201.0)" rx="44.5" ry="23"/>
+    <ellipse transform="translate(572.2 170.7) rotate(208.4)" rx="47.5" ry="23"/>
+    <ellipse transform="translate(571.3 163.9) rotate(214.7)" rx="50.7" ry="23"/>
+    <ellipse transform="translate(571.0 157.0) rotate(220.0)" rx="54.0" ry="23"/>
+    <ellipse transform="translate(571.3 150.1) rotate(224.2)" rx="57.3" ry="23"/>
+    <ellipse transform="translate(572.2 143.3) rotate(227.3)" rx="60.5" ry="23"/>
+    <ellipse transform="translate(573.7 136.6) rotate(229.4)" rx="63.5" ry="23"/>
+    <ellipse transform="translate(575.8 130.0) rotate(230.5)" rx="66.3" ry="23"/>
+    <ellipse transform="translate(578.5 123.7) rotate(230.8)" rx="68.7" ry="23"/>
+    <ellipse transform="translate(581.7 117.5) rotate(230.3)" rx="70.7" ry="23"/>
+    <ellipse transform="translate(585.5 111.6) rotate(229.2)" rx="72.3" ry="23"/>
+    <ellipse transform="translate(589.8 106.0) rotate(227.7)" rx="73.4" ry="23"/>
+    <ellipse transform="translate(594.5 100.8) rotate(225.9)" rx="73.9" ry="23"/>
+    <ellipse transform="translate(599.7 95.9) rotate(224.1)" rx="73.9" ry="23"/>
+    <ellipse transform="translate(605.3 91.5) rotate(222.3)" rx="73.4" ry="23"/>
+    <ellipse transform="translate(611.3 87.5) rotate(220.8)" rx="72.3" ry="23"/>
+    <ellipse transform="translate(617.6 84.0) rotate(219.7)" rx="70.7" ry="23"/>
+    <ellipse transform="translate(624.2 81.0) rotate(219.2)" rx="68.7" ry="23"/>
+    <ellipse transform="translate(631.1 78.5) rotate(219.5)" rx="66.3" ry="23"/>
+    <ellipse transform="translate(638.2 76.5) rotate(220.6)" rx="63.5" ry="23"/>
+    <ellipse transform="translate(645.4 75.1) rotate(222.7)" rx="60.5" ry="23"/>
+    <ellipse transform="translate(652.7 74.3) rotate(225.8)" rx="57.3" ry="23"/>
+    <ellipse transform="translate(660.0 74.0) rotate(230.0)" rx="54.0" ry="23"/>
+    <ellipse transform="translate(667.3 74.3) rotate(235.3)" rx="50.7" ry="23"/>
+    <ellipse transform="translate(674.6 75.1) rotate(241.6)" rx="47.5" ry="23"/>
+    <ellipse transform="translate(681.8 76.5) rotate(249.0)" rx="44.5" ry="23"/>
+    <ellipse transform="translate(688.9 78.5) rotate(257.4)" rx="41.7" ry="23"/>
+    <ellipse transform="translate(695.8 81.0) rotate(266.6)" rx="39.3" ry="23"/>
+    <ellipse transform="translate(702.4 84.0) rotate(276.5)" rx="37.3" ry="23"/>
+    <ellipse transform="translate(708.7 87.5) rotate(287.1)" rx="35.7" ry="23"/>
+    <ellipse transform="translate(714.7 91.5) rotate(298.1)" rx="34.6" ry="23"/>
+    <ellipse transform="translate(720.3 95.9) rotate(309.3)" rx="34.1" ry="23"/>
+    <ellipse transform="translate(725.5 100.8) rotate(320.7)" rx="34.1" ry="23"/>
+    <ellipse transform="translate(730.2 106.0) rotate(331.9)" rx="34.6" ry="23"/>
+    <ellipse transform="translate(734.5 111.6) rotate(342.9)" rx="35.7" ry="23"/>
+    <ellipse transform="translate(738.3 117.5) rotate(353.5)" rx="37.3" ry="23"/>
+    <ellipse transform="translate(741.5 123.7) rotate(363.4)" rx="39.3" ry="23"/>
+    <ellipse transform="translate(744.2 130.0) rotate(372.6)" rx="41.7" ry="23"/>
+    <ellipse transform="translate(746.3 136.6) rotate(381.0)" rx="44.5" ry="23"/>
+    <ellipse transform="translate(747.8 143.3) rotate(388.4)" rx="47.5" ry="23"/>
+    <ellipse transform="translate(748.7 150.1) rotate(394.7)" rx="50.7" ry="23"/>
   </g>
-        <text x="35" y="157" class="display" fill="#F6F4EF" style="font-size:56px">Aditya’s 2026</text>
-        <text x="35" y="242" class="display" fill="#CBFFAC">Wrapped</text>
-        <text x="38" y="298" class="body" fill="#F6F4EF">I’m Aditya Pratama, focused on backend</text>
-<text x="38" y="328" class="body" fill="#F6F4EF">engineering and how software systems</text>
-<text x="38" y="358" class="body" fill="#F6F4EF">are designed to scale.</text>
-        <path d="M38 400H802" fill="none" stroke="#36374C"/>
-        <text x="38" y="432" class="small" fill="#F6F4EF">Informatics Engineering · Universitas Airlangga</text>
-        <text x="38" y="462" class="small" fill="#B7B8CB">Backend Engineering · Software Engineering</text>
-<text x="38" y="489" class="small" fill="#B7B8CB">System Design · Distributed Systems</text>
+  <text x="40" y="48" class="label" font-size="20" fill="#FF875B" text-anchor="start">@adityyapratama</text>
+  <text x="38" y="127" class="cover" font-size="62" fill="#F4F2ED" text-anchor="start">Aditya’s 2026</text>
+  <text x="37" y="201" class="italic" font-size="88" fill="#F4F2ED" text-anchor="start">Wrapped</text>
+  <text x="40" y="254" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">I build web apps, from interface</text>
+  <text x="40" y="284" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">design to backend services.</text>
+  <path d="M40 314H800" stroke="#343538"/>
+  <text x="40" y="354" class="label" font-size="20" fill="#F4F2ED" text-anchor="start">Aditya Pratama</text>
+  <text x="800" y="354" class="label" font-size="20" fill="#B4B5B8" text-anchor="end">Informatics Engineering · Universitas Airlangga</text>
 </svg>

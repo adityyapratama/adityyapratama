@@ -67,23 +67,3 @@ export function summarizeActivity(collection, range) {
   const busiestMonth = monthly.reduce((best, month) => month.count > (best?.count ?? 0) ? month : best, null);
   return { contributions, commits, pullRequests, reviews, activeDays, longestStreak, monthly, busiestMonth };
 }
-
-export function summarizeLanguages(edges, limit = 5) {
-  const totals = new Map();
-  for (const edge of edges) {
-    const name = edge?.node?.name;
-    if (typeof name !== 'string' || !name.trim() || !integer(edge.size)) {
-      throw new Error('GitHub returned incomplete language byte counts.');
-    }
-    if (edge.size > 0) totals.set(name, (totals.get(name) ?? 0) + edge.size);
-  }
-  const ranked = [...totals].sort(([a, aBytes], [b, bBytes]) =>
-    bBytes - aBytes || a.localeCompare(b, 'en')
-  );
-  const total = ranked.reduce((sum, [, bytes]) => sum + bytes, 0);
-  const visible = ranked.slice(0, limit);
-  if (ranked.length > limit) {
-    visible.push(['All other languages', ranked.slice(limit).reduce((sum, [, bytes]) => sum + bytes, 0)]);
-  }
-  return visible.map(([name, bytes]) => ({ name, percentage: 100 * bytes / total }));
-}

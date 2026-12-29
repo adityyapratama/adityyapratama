@@ -1,10 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
-import { summarizeActivity, summarizeLanguages, yearRange } from './stats.js';
+import { summarizeActivity, yearRange } from './stats.js';
 
 const ENDPOINT = 'https://api.github.com/graphql';
-const PAGE = 'pageInfo { hasNextPage endCursor }';
-const LANGUAGES = `edges { size node { name } } ${PAGE}`;
-
 const ACTIVITY_QUERY = `query WrappedActivity($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
@@ -13,23 +10,6 @@ const ACTIVITY_QUERY = `query WrappedActivity($login: String!, $from: DateTime!,
       totalPullRequestContributions
       totalPullRequestReviewContributions
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
-    }
-  }
-}`;
-
-const REPOSITORIES_QUERY = `query WrappedRepositories($login: String!, $after: String) {
-  user(login: $login) {
-    repositories(first: 25, after: $after, ownerAffiliations: [OWNER], privacy: PUBLIC, isFork: false) {
-      ${PAGE}
-      nodes { id visibility isFork languages(first: 50) { ${LANGUAGES} } }
-    }
-  }
-}`;
-
-const LANGUAGES_QUERY = `query WrappedLanguages($id: ID!, $after: String) {
-  node(id: $id) {
-    ... on Repository {
-      visibility isFork languages(first: 50, after: $after) { ${LANGUAGES} }
     }
   }
 }`;
@@ -103,60 +83,11 @@ export function githubClient(token, { fetcher = fetch, pause = delay } = {}) {
   };
 }
 
-function cursorFor(connection, seen) {
-  const { hasNextPage, endCursor } = connection?.pageInfo ?? {};
-  if (typeof hasNextPage !== 'boolean') throw new Error('GitHub returned incomplete pagination metadata.');
-  if (!hasNextPage) return null;
-  if (typeof endCursor !== 'string' || !endCursor || seen.has(endCursor)) {
-    throw new Error('GitHub returned a missing or repeated page cursor.');
-  }
-  seen.add(endCursor);
-  return endCursor;
-}
-
-function assertPublic(repository) {
-  if (repository?.visibility !== 'PUBLIC' || repository.isFork !== false) {
-    throw new Error('GitHub returned a repository outside the public, non-fork language scope.');
-  }
-}
-
-async function languageEdges(request, login) {
-  const edges = [];
-  const repositoryCursors = new Set();
-  const repositories = new Set();
-  let after = null;
-  do {
-    const page = (await request(REPOSITORIES_QUERY, { login, after })).user?.repositories;
-    if (!Array.isArray(page?.nodes)) throw new Error('GitHub returned an incomplete repository list.');
-    for (const repository of page.nodes) {
-      assertPublic(repository);
-      if (typeof repository.id !== 'string' || !repository.id || repositories.has(repository.id)) {
-        throw new Error('GitHub returned a missing or repeated repository ID.');
-      }
-      repositories.add(repository.id);
-      const languageCursors = new Set();
-      let { languages } = repository;
-      while (true) {
-        if (!Array.isArray(languages?.edges)) throw new Error('GitHub returned an incomplete language list.');
-        edges.push(...languages.edges);
-        const cursor = cursorFor(languages, languageCursors);
-        if (!cursor) break;
-        const { node } = await request(LANGUAGES_QUERY, { id: repository.id, after: cursor });
-        assertPublic(node);
-        ({ languages } = node);
-      }
-    }
-    after = cursorFor(page, repositoryCursors);
-  } while (after);
-  return edges;
-}
-
 export async function fetchWrappedData(profile, request, now = new Date()) {
   const login = profile.githubUsername;
   const range = yearRange(profile.year, now);
   const { user } = await request(ACTIVITY_QUERY, { login, ...range });
   if (!user) throw new Error('GitHub could not find the configured public user.');
   const activity = summarizeActivity(user.contributionsCollection, range);
-  const languages = summarizeLanguages(await languageEdges(request, login));
-  return { activity, languages, source: 'live' };
+  return { activity, source: 'live' };
 }

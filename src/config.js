@@ -33,6 +33,14 @@ export function validateConfig(profile) {
   checkText(profile.displayName, 'displayName', 64);
   checkText(profile.wrappedName, 'wrappedName', 30);
   checkText(profile.intro, 'intro', 190);
+  if (profile.portfolio !== undefined) {
+    checkText(profile.portfolio, 'portfolio', 240);
+    if (!URL.canParse(profile.portfolio)) throw new Error('config/profile.json: invalid portfolio URL.');
+    const url = new URL(profile.portfolio);
+    if (url.protocol !== 'https:' || url.username || url.password) {
+      throw new Error('config/profile.json: use a public HTTPS portfolio URL.');
+    }
+  }
   checkText(profile.education, 'education', 120);
   checkList(profile.interests, 'interests', 6, (entry, field) => checkText(entry, field, 45));
   checkList(profile.projects, 'projects', 8, (entry, field) => {

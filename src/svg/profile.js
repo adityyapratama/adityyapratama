@@ -1,146 +1,123 @@
-import { card, color, heading, INSET, RIGHT, rule, text, textLines, wrap } from './base.js';
+import { card, color, INSET, lines, RIGHT, rule, text } from './base.js';
 
-const P = INSET;
-
-// The planes share an isometric axis and alternate between filled and outlined surfaces.
-function sculpture() {
-  return `<g aria-hidden="true">
-    <path d="M528 185 653 119 786 189 658 258zM528 221 653 155 786 225 658 294zM528 257 653 191 786 261 658 330z"
-      fill="none" stroke="#474966" stroke-width="1.5"/>
-    <path d="M528 185v72m130 1v72m128-141v72" fill="none" stroke="#474966" stroke-width="1.5"/>
-    <path d="M558 225 658 278 771 218v22l-113 60-100-53z" fill="#4C4D7F"/>
-    <path d="M558 225 671 165 771 218 658 278z" fill="#8C8DE0"/>
-    <path d="M633 185 733 238m-138-33 100 53m-108-18 113-60m-80 77 113-60"
-      fill="none" stroke="#D8D6FF" stroke-opacity=".54" stroke-width="1.2"/>
-    <path d="M545 163 640 213 736 162v16l-96 51-95-50z" fill="#5C825C"/>
-    <path d="M545 163 641 112 736 162 640 213z" fill="${color.accent}"/>
-    <path d="M569 150 664 200m-71-63 95 50m-71-63 95 50m-143 1 96-50m-72 63 96-50m-72 63 96-50"
-      fill="none" stroke="#527754" stroke-opacity=".64" stroke-width="1.2"/>
-    <path d="M641 112V90M786 189h16M528 257h-17" fill="none" stroke="#8F91CF"/>
-    <circle cx="641" cy="87" r="4" fill="${color.accent}" class="signal"/>
-    <circle cx="802" cy="189" r="3" fill="${color.violet}"/>
-    <circle cx="511" cy="257" r="3" fill="${color.violet}"/>
+// Rotating cross sections give the cover a continuous, folded ribbon.
+function ribbon() {
+  const rings = [];
+  const count = 76;
+  for (let index = 0; index < count; index++) {
+    const angle = 2 * Math.PI * index / count;
+    const x = 660 + 89 * Math.cos(angle);
+    const y = 157 + 83 * Math.sin(angle);
+    const rotation = 360 * index / count + 40 * Math.cos(2 * angle);
+    const radius = 54 + 20 * Math.sin(2 * angle);
+    rings.push(`<ellipse transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rotation.toFixed(1)})" rx="${radius.toFixed(1)}" ry="23"/>`);
+  }
+  return `<g class="print" fill="none" stroke="${color.accent}" stroke-width="1.7" aria-hidden="true">
+    ${rings.join('\n    ')}
   </g>`;
 }
 
 export function heroCard(profile) {
-  const title = `${profile.wrappedName}’s ${profile.year} Wrapped`;
-  const titleLines = wrap(`${profile.wrappedName}’s ${profile.year}`, 14);
-  const display = (line, index) => {
-    const maxSize = Math.min(64, Math.floor(740 / Array.from(line).length));
-    return text(P - 3, 157 + index * 85, line, 'display', `style="font-size:${maxSize}px"`);
-  };
-  const titleEnd = 157 + titleLines.length * 85;
-  const intro = wrap(profile.intro, 38);
-  const education = wrap(profile.education, 62);
-  const divider = Math.max(titleEnd + 158, titleEnd + 51 + intro.length * 30);
-  const interests = [];
-  for (let index = 0; index < profile.interests.length; index += 2) {
-    interests.push(...wrap(profile.interests.slice(index, index + 2).join(' · '), 68));
-  }
-  const height = divider + 38 + education.length * 28 + interests.length * 27;
-  return {
-    alt: `${title}. ${profile.displayName}, @${profile.githubUsername}. ${profile.intro} ${profile.education}.${profile.interests.length ? ` Interests: ${profile.interests.join(', ')}.` : ''}`,
-    svg: card({
-      height, title,
-      description: `${profile.displayName}, @${profile.githubUsername}. ${profile.intro} ${profile.education}. ${profile.interests.join(', ')}.`,
-      body: `
-        ${text(P, 50, 'GITHUB YEAR IN REVIEW', 'label muted')}
-        ${text(RIGHT, 50, `@${profile.githubUsername}`, 'label accent', 'text-anchor="end"')}
-        ${rule(73)}
-        ${sculpture()}
-        ${titleLines.map(display).join('\n')}
-        ${text(P - 3, titleEnd, 'Wrapped', 'display accent')}
-        ${textLines(P, titleEnd + 56, intro, 'body', 30)}
-        ${rule(divider)}
-        ${textLines(P, divider + 32, education, 'small', 28)}
-        ${textLines(P, divider + 34 + education.length * 28, interests, 'small muted', 27)}`
-    })
-  };
-}
-
-function projectGlyph(index, y) {
-  const glyphs = [
-    'M10 17 26 8l16 9-16 9-16-9Zm0 9 16 9 16-9M10 35l16 9 16-9',
-    'M10 13h32v8a5 5 0 0 0 0 10v8H10v-8a5 5 0 0 0 0-10zm18 7v4m0 4v4',
-    'M14 9h18l8 8v26H14zm18 0v8h8M20 29l4 4 10-10'
+  const { wrappedName, displayName, githubUsername, year, intro, education } = profile;
+  const body = [
+    ribbon(),
+    text(INSET, 48, `@${githubUsername}`, 'label', { tone: 'accent', width: 435 }),
+    text(INSET - 2, 127, `${wrappedName}’s ${year}`, 'cover', { width: 445 }),
+    text(INSET - 3, 201, 'Wrapped', 'italic')
   ];
-  return `<g transform="translate(${P} ${y})" aria-hidden="true">
-    <rect width="52" height="52" rx="9" fill="#25273F" stroke="${color.border}"/>
-    <path d="${glyphs[index % glyphs.length]}" fill="none" stroke="${index % 2 ? color.accent : color.violet}"
-      stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-  </g>`;
+  let y = 254;
+  for (const line of lines(intro, 435, 'body')) {
+    body.push(text(INSET, y, line, 'body', { tone: 'muted' }));
+    y += 30;
+  }
+  y = Math.max(y, 312);
+  body.push(rule(y));
+  const names = lines(displayName, 195, 'label');
+  const school = lines(education, 545, 'label');
+  for (const [index, line] of names.entries()) {
+    body.push(text(INSET, y + 40 + 26 * index, line, 'label'));
+  }
+  for (const [index, line] of school.entries()) {
+    body.push(text(RIGHT, y + 40 + 26 * index, line, 'label', { align: 'end', tone: 'muted' }));
+  }
+  return card({
+    height: y + 42 + 26 * Math.max(names.length, school.length),
+    title: `${wrappedName}’s ${year} Wrapped`,
+    description: `${displayName}, @${githubUsername}. ${intro} ${education}.`,
+    body
+  });
 }
 
-export function projectCard(projects) {
-  const x = P + 75;
-  const rows = [];
-  let y = 105;
-  for (const [index, project] of projects.entries()) {
-    const names = wrap(project.name, 32);
-    const description = wrap(project.description, 54);
-    const tech = wrap(project.technologies?.join(' · '), 58);
-    rows.push(projectGlyph(index, y));
-    let baseline = y + 29;
-    rows.push(textLines(x, baseline, names, 'subhead', 37));
-    baseline += (names.length - 1) * 37;
-    if (description.length) {
-      rows.push(textLines(x, baseline + 30, description, 'body muted', 29));
-      baseline += 30 + (description.length - 1) * 29;
-    }
-    if (tech.length) {
-      rows.push(textLines(x, baseline + 28, tech, 'small accent', 26));
-      baseline += 28 + (tech.length - 1) * 26;
-    }
-    for (const achievement of project.achievements ?? []) {
-      const lines = wrap(achievement, 58);
-      rows.push(text(x, baseline + 28, '•', 'small accent'));
-      rows.push(textLines(x + 17, baseline + 28, lines, 'small muted', 26));
-      baseline += 28 + (lines.length - 1) * 26;
-    }
-    y = Math.max(y + 52, baseline + 6) + 22;
-    if (index !== projects.length - 1) rows.push(rule(y));
-    y += 22;
+export function projectCard(projects, portfolio) {
+  const title = 'Selected projects';
+  const body = [text(INSET, 56, title, 'heading')];
+  if (portfolio) {
+    const site = new URL(portfolio).hostname.replace(/^www\./, '');
+    body.push(text(RIGHT, 53, `${site} ↗`, 'label', { align: 'end', tone: 'accent', width: 310 }));
   }
-  const detail = projects.map(({ name, description, technologies, achievements }) =>
-    [name, description, technologies?.join(', '), achievements?.join(' ')].filter(Boolean).join('. ')
-  ).join(' · ');
-  return {
-    alt: `Project highlights. ${detail}`,
-    svg: card({ height: y - 8, title: 'Project highlights', description: detail,
-      body: heading('Project highlights') + rows.join('\n') })
-  };
+  const summary = [];
+  let y = 81;
+  const column = 385;
+  for (const { name, description, technologies, achievements } of projects) {
+    body.push(rule(y));
+    const stack = technologies?.join(' · ');
+    const titles = lines(name, column - INSET - 18, 'name');
+    const details = lines(description, RIGHT - column, 'body');
+    let left = y + 43;
+    for (const line of titles) {
+      body.push(text(INSET, left, line, 'name'));
+      left += 31;
+    }
+    for (const line of lines(stack, column - INSET - 18, 'label')) {
+      body.push(text(INSET, left, line, 'label', { tone: 'accent' }));
+      left += 26;
+    }
+    let right = y + 43;
+    for (const line of details) {
+      body.push(text(column, right, line, 'body', { tone: 'muted' }));
+      right += 29;
+    }
+    for (const result of achievements ?? []) {
+      if (details.length) right += 6;
+      for (const line of lines(result, RIGHT - column, 'label')) {
+        body.push(text(column, right, line, 'label'));
+        right += 26;
+      }
+    }
+    y = Math.max(left, right);
+    summary.push([name, description, stack, ...(achievements ?? [])].filter(Boolean).join(' · '));
+  }
+  return card({ height: y + 5, title, description: summary.join(' '), body });
 }
 
 export function careerCard(entries) {
-  const rows = [];
-  const dots = [];
-  const x = P + 35;
-  let y = 130;
-  for (const entry of entries) {
-    const { role, organization, period, description } = entry;
-    const titles = wrap(role, 34);
-    const metadata = wrap([organization, period].filter(Boolean).join(' · '), 49);
-    const detail = wrap(description, 54);
-    dots.push(y - 9);
-    rows.push(textLines(x, y, titles, 'subhead', 38));
-    y += (titles.length - 1) * 38;
-    if (metadata.length) {
-      rows.push(textLines(x, y + 29, metadata, 'body accent', 30));
-      y += 29 + (metadata.length - 1) * 30;
+  const title = 'Experience';
+  const body = [text(INSET, 56, title, 'heading'), rule(81)];
+  const summary = [];
+  let y = 128;
+  let previous;
+  for (const { role, organization, period, description } of entries) {
+    const center = y - 8;
+    if (previous) {
+      body.push(`<path d="M46 ${previous + 6}V${center - 6}" stroke="${color.rule}" stroke-width="2"/>`);
     }
-    if (detail.length) {
-      rows.push(textLines(x, y + 29, detail, 'body muted', 30));
-      y += 29 + (detail.length - 1) * 30;
+    body.push(`<circle cx="46" cy="${center}" r="5" fill="${color.accent}"/>`);
+    previous = center;
+    const roles = lines(role, 425, 'name');
+    const employers = lines(organization, 285, 'body');
+    for (const [index, line] of roles.entries()) {
+      body.push(text(70, y + 31 * index, line, 'name'));
     }
-    y += 56;
+    for (const [index, line] of employers.entries()) {
+      body.push(text(RIGHT, y + 31 * index, line, 'body', { align: 'end', tone: 'muted' }));
+    }
+    y += 31 * Math.max(roles.length, employers.length);
+    for (const line of lines([period, description].filter(Boolean).join(' · '), RIGHT - 70, 'label')) {
+      body.push(text(70, y, line, 'label', { tone: 'muted' }));
+      y += 26;
+    }
+    y += 25;
+    summary.push([role, organization, period, description].filter(Boolean).join(', '));
   }
-  const timeline = `<path d="M${P + 7} ${dots[0]}V${dots.at(-1)}" stroke="${color.grid}" stroke-width="2"/>` +
-    dots.map((y, index) => `<circle cx="${P + 7}" cy="${y}" r="6" fill="${index === 0 ? color.accent : color.violet}"/>`).join('');
-  const summary = entries.map((entry) => [entry.role, entry.organization, entry.period, entry.description].filter(Boolean).join(', ')).join(' · ');
-  return {
-    alt: `Career journey. ${summary}`,
-    svg: card({ height: y - 18, title: 'Career journey', description: summary,
-      body: heading('Career journey') + timeline + rows.join('\n') })
-  };
+  return card({ height: y - 16, title, description: summary.join(' '), body });
 }
