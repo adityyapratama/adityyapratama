@@ -1,28 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="332" viewBox="0 0 840 332" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="358" viewBox="0 0 840 358" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
   <title id="title">Experience</title>
   <desc id="description">Software Developer Intern, Universitas Airlangga, Feb 2026 – Present, Built the curriculum portal’s design system. Co-Founder, Evop Tech, Nov 2024 – Present, Leading frontend and product design. Freelance Software Developer</desc>
   <style>
-    .cover, .heading, .name, .fact, .total, .metric { font-weight: 700; letter-spacing: -.035em; }
-    .italic { font-family: Georgia, "Times New Roman", serif; font-style: italic; letter-spacing: -.05em; }
+    .cover, .headline, .heading, .name, .fact, .total, .metric { font-weight: 800; letter-spacing: -.045em; }
     .axis, .metric, .total, .fact { font-variant-numeric: tabular-nums; }
     @media (prefers-reduced-motion: no-preference) {
-      .print { animation: develop .75s ease-out; }
+      .art { animation: settle .55s ease-out; }
     }
-    @keyframes develop { from { opacity: .45; } to { opacity: 1; } }
+    @keyframes settle { from { opacity: .45; } to { opacity: 1; } }
   </style>
-  <rect width="840" height="332" rx="12" fill="#101113"/>
-  <text x="40" y="56" class="heading" font-size="34" fill="#F4F2ED" text-anchor="start">Experience</text>
-  <path d="M40 81H800" stroke="#343538"/>
-  <circle cx="46" cy="120" r="5" fill="#FF875B"/>
-  <text x="70" y="128" class="name" font-size="25" fill="#F4F2ED" text-anchor="start">Software Developer Intern</text>
-  <text x="800" y="128" class="body" font-size="23" fill="#B4B5B8" text-anchor="end">Universitas Airlangga</text>
-  <text x="70" y="159" class="label" font-size="20" fill="#B4B5B8" text-anchor="start">Feb 2026 – Present · Built the curriculum portal’s design system.</text>
-  <path d="M46 126V196" stroke="#343538" stroke-width="2"/>
-  <circle cx="46" cy="202" r="5" fill="#FF875B"/>
-  <text x="70" y="210" class="name" font-size="25" fill="#F4F2ED" text-anchor="start">Co-Founder</text>
-  <text x="800" y="210" class="body" font-size="23" fill="#B4B5B8" text-anchor="end">Evop Tech</text>
-  <text x="70" y="241" class="label" font-size="20" fill="#B4B5B8" text-anchor="start">Nov 2024 – Present · Leading frontend and product design.</text>
-  <path d="M46 208V278" stroke="#343538" stroke-width="2"/>
-  <circle cx="46" cy="284" r="5" fill="#FF875B"/>
-  <text x="70" y="292" class="name" font-size="25" fill="#F4F2ED" text-anchor="start">Freelance Software Developer</text>
+  <rect width="840" height="358" rx="18" fill="#FFACD6"/>
+  <text x="40" y="75" class="heading" font-size="47" fill="#211633" text-anchor="start">Experience</text>
+  <path d="M40 99H800" stroke="#211633" opacity=".7"/>
+  <path d="M49 130l8 8-8 8-8-8Z" fill="#211633"/>
+  <text x="73" y="147" class="name" font-size="29" fill="#211633" text-anchor="start">Software Developer Intern</text>
+  <text x="800" y="147" class="body" font-size="24" fill="#211633" text-anchor="end">Universitas Airlangga</text>
+  <text x="73" y="182" class="label" font-size="21" fill="#211633" text-anchor="start">Feb 2026 – Present · Built the curriculum portal’s design system.</text>
+  <path d="M49 146V216" stroke="#211633" stroke-width="1.5" opacity=".45"/>
+  <path d="M49 216l8 8-8 8-8-8Z" fill="#211633"/>
+  <text x="73" y="233" class="name" font-size="29" fill="#211633" text-anchor="start">Co-Founder</text>
+  <text x="800" y="233" class="body" font-size="24" fill="#211633" text-anchor="end">Evop Tech</text>
+  <text x="73" y="268" class="label" font-size="21" fill="#211633" text-anchor="start">Nov 2024 – Present · Leading frontend and product design.</text>
+  <path d="M49 232V302" stroke="#211633" stroke-width="1.5" opacity=".45"/>
+  <path d="M49 302l8 8-8 8-8-8Z" fill="#211633"/>
+  <text x="73" y="319" class="name" font-size="29" fill="#211633" text-anchor="start">Freelance Software Developer</text>
 </svg>

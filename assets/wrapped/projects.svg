@@ -1,28 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="389" viewBox="0 0 840 389" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="341" viewBox="0 0 840 341" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
   <title id="title">Selected projects</title>
-  <desc id="description">SMaRT UNAIR · Courses and learning outcomes by degree program. JagadTix · Event discovery, checkout and digital tickets. SPMI Poltekkes Malang · Quality assurance and internal audits for academic programs.</desc>
+  <desc id="description">SMaRT UNAIR · Courses and learning outcomes by degree program. JagadTix · Event discovery, checkout and digital tickets.</desc>
   <style>
-    .cover, .heading, .name, .fact, .total, .metric { font-weight: 700; letter-spacing: -.035em; }
-    .italic { font-family: Georgia, "Times New Roman", serif; font-style: italic; letter-spacing: -.05em; }
+    .cover, .headline, .heading, .name, .fact, .total, .metric { font-weight: 800; letter-spacing: -.045em; }
     .axis, .metric, .total, .fact { font-variant-numeric: tabular-nums; }
     @media (prefers-reduced-motion: no-preference) {
-      .print { animation: develop .75s ease-out; }
+      .art { animation: settle .55s ease-out; }
     }
-    @keyframes develop { from { opacity: .45; } to { opacity: 1; } }
+    @keyframes settle { from { opacity: .45; } to { opacity: 1; } }
   </style>
-  <rect width="840" height="389" rx="12" fill="#101113"/>
-  <text x="40" y="56" class="heading" font-size="34" fill="#F4F2ED" text-anchor="start">Selected projects</text>
-  <text x="800" y="53" class="label" font-size="20" fill="#FF875B" text-anchor="end">helloadit.dev ↗</text>
-  <path d="M40 81H800" stroke="#343538"/>
-  <text x="40" y="124" class="name" font-size="25" fill="#F4F2ED" text-anchor="start">SMaRT UNAIR</text>
-  <text x="385" y="124" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">Courses and learning outcomes by</text>
-  <text x="385" y="153" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">degree program.</text>
-  <path d="M40 182H800" stroke="#343538"/>
-  <text x="40" y="225" class="name" font-size="25" fill="#F4F2ED" text-anchor="start">JagadTix</text>
-  <text x="385" y="225" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">Event discovery, checkout and</text>
-  <text x="385" y="254" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">digital tickets.</text>
-  <path d="M40 283H800" stroke="#343538"/>
-  <text x="40" y="326" class="name" font-size="25" fill="#F4F2ED" text-anchor="start">SPMI Poltekkes Malang</text>
-  <text x="385" y="326" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">Quality assurance and internal</text>
-  <text x="385" y="355" class="body" font-size="23" fill="#B4B5B8" text-anchor="start">audits for academic programs.</text>
+  <rect width="840" height="341" rx="18" fill="#211633"/>
+  <text x="40" y="75" class="heading" font-size="47" fill="#FFFBF2" text-anchor="start">Selected projects</text>
+  <text x="800" y="68" class="label" font-size="21" fill="#E4FE58" text-anchor="end">helloadit.dev ↗</text>
+  <path d="M40 99H800" stroke="#544567" opacity=".7"/>
+  <g transform="translate(40 118)" aria-hidden="true">
+    <rect width="78" height="78" rx="10" fill="#C4ADFF"/>
+    <path d="M16 54V42a23 23 0 0 1 46 0v12" fill="none" stroke="#211633" stroke-width="13"/><circle cx="39" cy="50" r="11" fill="#E4FE58"/>
+  </g>
+  <text x="142" y="148" class="name" font-size="29" fill="#FFFBF2" text-anchor="start">SMaRT UNAIR</text>
+  <text x="142" y="181" class="body" font-size="24" fill="#D7CAE5" text-anchor="start">Courses and learning outcomes by degree program.</text>
+  <path d="M40 217H800" stroke="#544567" opacity=".7"/>
+  <g transform="translate(40 236)" aria-hidden="true">
+    <rect width="78" height="78" rx="10" fill="#FFACD6"/>
+    <path d="M39 11 67 39 39 67 11 39Z" fill="#211633"/><path d="M39 20v38M20 39h38" stroke="#C4ADFF" stroke-width="7"/>
+  </g>
+  <text x="142" y="266" class="name" font-size="29" fill="#FFFBF2" text-anchor="start">JagadTix</text>
+  <text x="142" y="299" class="body" font-size="24" fill="#D7CAE5" text-anchor="start">Event discovery, checkout and digital tickets.</text>
 </svg>
